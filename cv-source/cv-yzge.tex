@@ -1,0 +1,165 @@
+\documentclass{resume} % Use the custom resume.cls style
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancyfoot[C]{\footnotesize \thepage{} / 2}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+
+\usepackage[left=0.69in,top=0.56in,right=0.69in,bottom=0.45in]{geometry} % Document margins
+\setlength{\footskip}{12pt} % Keep footer within the page, below CV content
+\pagestyle{fancy} % Set after geometry, to center page numbers correctly
+\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
+\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+\AtBeginDocument{\fontsize{10.5pt}{12.5pt}\selectfont}
+\name{Yuze Ge} % Your name
+\address{Email: \href{mailto:yzge23@m.fudan.edu.cn}{yzge23@m.fudan.edu.cn} \quad\textbar\quad Homepage: \href{https://sxfxuz.github.io/}{sxfxuz.github.io}}
+
+\definecolor{CarnegieMellonRed}{RGB}{196,18,48}
+
+\renewenvironment{rSection}[1]{
+\sectionskip
+\textcolor{CarnegieMellonRed}{\MakeUppercase{#1}}
+\sectionlineskip
+\hrule
+\begin{list}{}{
+\setlength{\leftmargin}{0.9em}
+}
+\item[]
+}{
+\end{list}
+}
+
+
+
+\begin{document}
+\begin{rSection}{Education}
+{\bf Fudan University}, Shanghai, China \hfill {\em Sep. 2023 – Present}
+\\ M.S. in Statistics \hfill GPA: 3.73/4.0
+
+{\bf Fudan University}, Shanghai, China \hfill {\em Sep. 2019 – Jun. 2023}
+\\ B.S. in Data Science \hfill GPA: 3.63/4.0
+
+\end{rSection}
+
+
+\begin{rSection}{Projects}
+\begin{rSubsection}{Optimizers for Large Language Model Pretraining}{\em Feb. 2026 - Present}{Advised by \href{https://tongzhang-ml.org/}{Prof. Tong Zhang}}{\em Siebel School of Computing and Data Science, UIUC, USA}
+\item We proposed a principle for selecting orthogonal matrices in SOAP-like optimizers
+using the steepest-descent framework and a matrix-valued smoothness bound.
+\item Based on this principle, we proposed the BATH optimizer, which outperformed Muon and SOAP across multiple pretraining tasks.
+\item
+We theoretically characterized BATH's optimization behavior in a non-Euclidean geometry and established stronger convergence guarantees than those of SOAP and Muon. This non-Euclidean geometry may better characterize the progress of LLM pretraining.
+\end{rSubsection}
+
+\begin{rSubsection}{Gradient Guided Diffusion Models}{\em Jun. 2026 - Present}{Advised by \href{https://runyu-cathy-zhang.github.io/}{Dr. Runyu Zhang}}{\em Laboratory for Information and Decision Systems, MIT, USA}
+\item We proposed a gradient-guided generation method for diffusion models, inspired by the projected gradient descent. Our method requires neither fine-tuning nor retraining learned models.
+\item We established the convergence of our method in the variance-preserving diffusion setting with arbitrary noise schedules.
+\item Our experiments on manifold optimization and control trajectory generation demonstrated that our method effectively balances optimization objectives with the geometry learned by diffusion models.
+
+\end{rSubsection}
+
+
+\begin{rSubsection}{Benefits of Learning Rate Warmup}{\em May 2025 - Present}{Advised by \href{https://tongzhang-ml.org/}{Prof. Tong Zhang}}{\em Siebel School of Computing and Data Science, UIUC, USA}
+\item We proposed a novel smoothness assumption for the loss landscape of neural networks, which is strictly weaker than existing generalized smoothness assumptions like $(L_0,L_1)$-smoothness.
+\item
+We theoretically proved the upper bounds of gradient descent and stochastic gradient descent with a warm-up learning rate schedule, and constructed a matching lower bound, quantifying the benefits of warmup over constant learning rates.
+\end{rSubsection}
+
+
+\begin{rSubsection}{Semismooth Newton Method for Minimax Optimization }{\em Jun. 2024 - Present}{Advised by \href{https://rjjiang.github.io/}{Prof. Rujun Jiang}}{\em Dept. Data Science, Fudan University, CN}
+\item  We applied the Semismooth Newton Method (SSN) to solve a nonlinear equation defined by setting the natural residual of a convex-linear minimax problem to zero.
+\item We proved the local error bound condition for the natural residual, and based on this we developed a face reduction algorithm to identify a well-conditioned, nonsingular generalized Jacobian.
+\item We proved the global convergence and local superlinear convergence of our algorithm without a prior regularity condition.
+\end{rSubsection}
+
+\begin{rSubsection}{Stochastic Optimization for Spectral Risks}{\em Dec. 2023 - Sep. 2024}{Advised by \href{https://rjjiang.github.io/}{Prof. Rujun Jiang}}{\em Dept. Data Science, Fudan University, CN}
+\item We designed a near-optimal stochastic gradient-based algorithm for the spectral risk minimization problem, by transforming it into a minimax problem.
+\item We implemented the algorithm with low computational cost, achieving better gradient complexity and runtime in experiments.
+\end{rSubsection}
+
+\end{rSection}
+\newpage
+\renewcommand{\sectionskip}{\vspace{3pt}}
+\begin{rSection}{Projects (continued)}
+\begin{rSubsection}{Nonsmooth Nonconvex Optimization for the Rank-based Loss}{\em Mar. 2023 - Nov. 2023}{Advised by \href{https://rjjiang.github.io/}{Prof. Rujun Jiang}}{\em Dept. Data Science, Fudan University, CN}
+\item We developed a novel framework for the rank-based loss minimization problem, based on the alternating direction method of multipliers (ADMM).
+\item By introducing an auxiliary variable, the original nonconvex nonsmooth problem was transformed into a composite minimization problem, where each subproblem is a constrained smooth problem.
+\item We applied the Moreau envelope smoothing technique to analyze the convergence rate of ADMM.
+\end{rSubsection}
+\end{rSection}
+
+\begin{rSection}{Publications} \itemsep -2pt
+* denotes equal contributions.
+
+[1] \textbf{Yuze Ge}, Po Chen and Rujun Jiang. Semismooth Newton Methods for Convex-Linear Minimax Optimization with Residual-Scaled Dual Face Correction. Submitted to \emph{Mathematics of Operations Research}. [\href{https://arxiv.org/pdf/2612.08853}{Preprint}]
+
+[2] Yuxing Liu*, \textbf{Yuze Ge}*, Rui Pan, Kang An, Shiqian Ma and Tong Zhang. Theoretical Analysis on how Learning Rate Warmup Accelerates Convergence. [\href{https://arxiv.org/pdf/2509.07972}{Preprint}]
+
+[3] \textbf{Yuze Ge}, Rujun Jiang. SOREL: A Stochastic Algorithm for Spectral Risks Minimization. \emph{International Conference on Learning Representations, 2025}.
+[\href{https://openreview.net/forum?id=pdF86dyoS6}{OpenReview}]
+
+[4] Rufeng Xiao*, \textbf{Yuze Ge}*, Rujun Jiang and Yifan Yan. A Unified Framework for Rank-based Loss Minimization. \emph{Advances in Neural Information Processing Systems, 2023}. [\href{https://openreview.net/forum?id=Z16jo3d6OD}{OpenReview}]
+
+\end{rSection}
+
+
+\begin{rSection}{TEACHING EXPERIENCE}
+{\bf Methods of Optimization
+(DATA130026)}\hfill {\em Spring 2024, 2025}
+\\ Teaching assistant, {\em Advised by \href{https://rjjiang.github.io/}{Prof. Rujun Jiang}} \hfill {\em Dept. Data Science, Fudan University, CN}
+
+{\bf Introduction to Artificial Intelligence (DATA130008)}\hfill {\em Fall 2022}
+\\ Teaching assistant, {\em Advised by \href{http://www.fudan-disc.com/people/zywei}{Prof. Zhongyu Wei}} \hfill {\em Dept. Data Science, Fudan University, CN}
+
+\end{rSection}
+
+
+\begin{rSection}{SCHOLARSHIP \& AWARDS
+} \itemsep -2pt
+{China National Scholarship}\hfill {\em 2024-2025} \\
+{Graduate Study Scholarship, Fudan University}\hfill {\em 2023-2024} \\
+{Undergraduate Merit Scholarship, Fudan University } \hfill {\em 2019-2020, 2020-2021, 2021-2022}
+\end{rSection}
+
+
+\begin{rSection}{RELEVANT COURSEWORK}
+\textbf{Graduate Courses}
+
+    \begin{tabular}{ @{} l @{\hspace{8ex}} l @{\hspace{20ex}} l @{\hspace{6ex}} l }
+  Optimization Theory & A & Foundation of Modern Probability I & A \\
+  Introduction to Algorithms & A & Data Mining & A-
+\end{tabular}
+
+\textbf{Undergraduate Courses}
+
+\begin{tabular}{ @{} l @{\hspace{4ex}} l @{\hspace{7ex}} l @{\hspace{5ex}} l }
+  Stochastic Processes & A & Fundamentals of Statistics: Principles, Methods, and R & A \\
+  Methods of Optimization & A & Numerical Algorithms and Case Studies & A \\
+  Calculus on Manifolds & A & Advanced Regression Analysis (Honor) & A-\\
+  Artificial Intelligence & A & Introduction to Statistical (Machine) Learning & A- \\
+Multivariate Statistics & A & Applied Real Analysis and Functional Analysis & A\\
+\end{tabular}
+\end{rSection}
+
+\begin{rSection}{TECHNICAL SKILLS}
+\textbf{Programming}: Python, PyTorch, MATLAB, R
+\end{rSection}
+
+
+
+
+\begin{rSection}{Service}
+\begin{rSubsection}{Conference Reviewer}{}{}{}
+    \item International Conference on Artificial Intelligence and Statistics (AISTATS)\hfill{\em 2025}
+    \item International Conference on Learning Representations (ICLR)\hfill{\em 2025, 2026}
+    \item Conference on Neural Information Processing Systems (NeurIPS)\hfill{\em 2024, 2025, 2026}
+    \item International Conference on Machine Learning (ICML) \hfill{\em 2025}
+\end{rSubsection}
+\end{rSection}
+
+\end{document}
